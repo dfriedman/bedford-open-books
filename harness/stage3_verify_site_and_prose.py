@@ -60,7 +60,7 @@ REQUIRED_DISCLAIMERS = [
     ("STAR_CAVEAT", "star exemptions"),
     ("METHODOLOGY_SECTION", "how this site is built, verified"),
     ("OPEN_DATA_JSON", "data/bedford_data.json"),
-    ("SCRIPTS_EXPOSED", "scripts/run_harness.py"),
+    ("SCRIPTS_EXPOSED", "github.com/dfriedman/bedford-open-books/blob/main/harness/run_harness.py"),
     ("CREATOR_EMAIL_CO", "dave@davefriedman.co"),
     ("CREATOR_X_LINK", "https://x.com/friedmandave"),
     ("MONTHLY_MONITOR", "data/update_check.json"),
