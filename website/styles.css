@@ -100,18 +100,31 @@ body {
   font-weight: 700;
   font-size: 1.05rem;
   flex-shrink: 0;
+  text-decoration: none;
 }
 .brand-title {
+  display: block;
   font-family: var(--font-serif);
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.15;
+  color: var(--navy);
+  text-decoration: none;
 }
 .brand-sub {
   font-size: 0.72rem;
   color: var(--ink-muted);
   text-transform: uppercase;
   letter-spacing: 0.07em;
+}
+.brand-contact-link {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.brand-contact-link:hover {
+  color: var(--forest);
 }
 .site-nav {
   display: flex;

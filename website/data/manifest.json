@@ -1,7 +1,7 @@
 {
   "project": "Bedford Open Books \u2014 Town of Bedford, NY Resident Financial Guide",
   "snapshot": "Dec. 2026",
-  "generated_utc": "2026-12-29T14:24:46.446174+00:00",
+  "generated_utc": "2026-12-29T14:51:24.502192+00:00",
   "verification_summary": {
     "stage1_passed": true,
     "documents_locked": 17,
@@ -32,19 +32,19 @@
       "path": "data/01_quote_audit_report.json",
       "title": "Stage 1 Verbatim Quote Audit & SHA-256 Document Checksums",
       "bytes": 10105,
-      "sha256": "37390a042f3320274db3dfe1a42f9d70007651f86e726552bf1bd2a7353aed92"
+      "sha256": "12105126a0fb588ab743f8a93d1581893648aca0ded834e21d9a84395b23365f"
     },
     {
       "path": "data/02_analysis_packet.json",
       "title": "Stage 2 Deterministic GAAP, Tax Cap, Debt & Special District Computation Packet",
       "bytes": 19156,
-      "sha256": "89eab490319deb6ce20015575e4fc92322c5c7bee76967195df9a8fc80b8b7c9"
+      "sha256": "6b22b33e9d6ba807b2ae856c40ff68257d9f3917c16c6e43cfedf1c3e87d5bc0"
     },
     {
       "path": "data/03_site_verification_report.json",
       "title": "Stage 3 Cross-Artifact Site, Prose-Number, Civic Hygiene & Excel Verification Report",
       "bytes": 491,
-      "sha256": "daa68c5805f6804eb2261518fc88e9d5cad1f6c07a1a4d5816e679bfa16a191f"
+      "sha256": "c5fa136af5ea7a6cfcaf4d83fb8b5dfffaab24e274fd9a657b965275c601207e"
     },
     {
       "path": "data/04_diff_report.json",
