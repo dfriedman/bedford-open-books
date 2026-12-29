@@ -1,0 +1,25 @@
+# Large raw Town PDFs (231 MB; downloadable via download_all.py & linked with SHA-256 hashes)
+/docs/
+/extracted/
+
+# Local harness scratch outputs & large red-team bundle (sanitized public copies live in website/data/)
+harness/out/
+harness/redteam_bundle/
+harness/bedford_evidence.json
+
+# Exploratory / scratch files
+page.html
+download_log.json
+doc_inventory.json
+forensic_*.py
+deep_dive_extract.py
+extract_*.py
+inspect_docs.py
+make_clean_extracts.py
+parse_*.py
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

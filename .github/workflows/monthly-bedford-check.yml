@@ -1,0 +1,81 @@
+name: Monthly Bedford Transparency Portal Check
+
+on:
+  schedule:
+    # Runs at 14:00 UTC (9:00 AM EST / 10:00 AM EDT) on the 1st of every month
+    - cron: '0 14 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check-bedford-filings:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ping bedfordny.gov Fiscal & Governance Transparency Portal
+        id: monitor
+        continue-on-error: true
+        run: |
+          python harness/check_bedford_updates.py --fail-on-new
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Open GitHub Issue if new or removed filings detected
+        if: steps.monitor.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const rep = JSON.parse(fs.readFileSync('website/data/update_check.json', 'utf8'));
+            const lines = [
+              `Automated monthly check of [${rep.portal_url}](${rep.portal_url}) on **${rep.last_checked_date}** detected portal changes:`,
+              '',
+              `- Baseline archived documents: **${rep.baseline_document_count}**`,
+              `- Live portal documents: **${rep.live_document_count}**`,
+              `- New documents: **${rep.new_documents_count}**`,
+              `- Removed documents: **${rep.removed_documents_count}**`,
+              '',
+            ];
+            if (rep.new_documents.length) {
+              lines.push('### New Filings Detected');
+              for (const d of rep.new_documents) {
+                lines.push(`- **[${d.id}]** ${d.title} — ${d.url}`);
+              }
+              lines.push('');
+            }
+            if (rep.removed_documents.length) {
+              lines.push('### Removed Filings');
+              for (const d of rep.removed_documents) {
+                lines.push(`- **[${d.id}]** ${d.title} — ${d.url}`);
+              }
+              lines.push('');
+            }
+            lines.push('### Next Steps (Human-Gated Incorporation)');
+            lines.push('1. Download the new primary PDFs and update `manifest.json` + `harness/init_evidence.py` (SHA-256 lock).');
+            lines.push('2. Update `harness/stage2_compute_packet.py`, `run_bedford_analysis.py`, and `website/data.js` / `index.html`.');
+            lines.push('3. Run `python harness/run_harness.py` (all 4 gates + transparency sync exit `0`) and Stage 4 blind cross-model check.');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[Monthly Monitor] New Town of Bedford filings detected (${rep.last_checked_date})`,
+              body: lines.join('\n'),
+              labels: ['filing-update'],
+            });
+
+      - name: Commit updated check timestamp (up-to-date status only)
+        if: steps.monitor.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add website/data/update_check.json
+          git diff --cached --quiet || git commit -m "chore: monthly Bedford portal check (up to date)"
+          git push

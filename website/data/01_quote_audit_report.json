@@ -1,0 +1,216 @@
+{
+  "stage": "Stage 1 \u2014 Primary-Source Capture, Quote Lock & Value Consistency",
+  "timestamp_utc": "2026-12-29T14:17:52.211918+00:00",
+  "passed": true,
+  "summary": {
+    "documents_locked": 17,
+    "total_claims": 77,
+    "verified_text_claims": 68,
+    "verified_visual_slide_claims": 9,
+    "file_failures": 0,
+    "quote_failures": 0,
+    "value_failures": 0
+  },
+  "documents": {
+    "fs_2025": {
+      "raw_path": "docs/Audited_Financial_Statements/5070_Final_2025_TOB_Audited_Financial_Statements.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/5070/Final-2025-TOB-Audited-Financial-Statements",
+      "size_bytes": 3093532,
+      "sha256": "ed354381d8ba00880dc12e3ccf5b870d1f4f0fa35a186a29d4683b4092694f46",
+      "verified": true
+    },
+    "fs_2024": {
+      "raw_path": "docs/Audited_Financial_Statements/3952_Final_2024_TOB_Audited_Financial_Statements.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/3952/Final-2024-TOB-Audited-Financial-Statements",
+      "size_bytes": 1799775,
+      "sha256": "66e968fbc950b9192879e4398a16b319ea8496bbc2ba2ed41fbed5fb5631b13a",
+      "verified": true
+    },
+    "fs_2023": {
+      "raw_path": "docs/Audited_Financial_Statements/1943_Final_2023_Town_of_Bedford_FS.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/1943/Final-2023-Town-of-Bedford-FS",
+      "size_bytes": 3008056,
+      "sha256": "52703171e7ad6c3a11b3aa6f50747446490f32bae31c7f6c5995a91b535e04b1",
+      "verified": true
+    },
+    "fs_2022": {
+      "raw_path": "docs/Audited_Financial_Statements/1942_2022_Town_of_Bedford_Audited_Financial_Statements.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/1942/2022-Town-of-Bedford---Audited-Financial-Statements-",
+      "size_bytes": 1742662,
+      "sha256": "4a656bdfa6f4e6b7ca959bc2c989a8656f8f2756988a6f0e8c5d03244548e9de",
+      "verified": true
+    },
+    "fs_2021": {
+      "raw_path": "docs/Audited_Financial_Statements/1941_2021_Town_of_Bedford_FS_Final.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/1941/2021-Town-of-Bedford-FS---Final",
+      "size_bytes": 1942679,
+      "sha256": "9d59168a2c579bd175a9724b54ff19767f39d12fb10309d157f2b9496cf77cf0",
+      "verified": true
+    },
+    "budget_2020_adopted": {
+      "raw_path": "docs/Budgets/1141_2020_Adopted_Town_Budget_Final.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/1141/2020-Adopted-Town-Budget---Final",
+      "size_bytes": 6642235,
+      "sha256": "fe6cf17b723bbbb3c5d32fc9b407962cdaa71915937213456046f7d626b4cd4f",
+      "verified": true
+    },
+    "budget_2021_adopted": {
+      "raw_path": "docs/Budgets/1140_2021_Adopted_Town_Budget_Final.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/1140/2021-Adopted-Town-Budget---Final",
+      "size_bytes": 7625949,
+      "sha256": "f9fcb74e76bafbdaba5013bb06d35230512e3d51b12ac8421f5bd3562b6d6b09",
+      "verified": true
+    },
+    "budget_2022_adopted": {
+      "raw_path": "docs/Budgets/1142_2022_Adopted_Town_Budget_Final.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/1142/2022-Adopted-Town-Budget---Final",
+      "size_bytes": 8669885,
+      "sha256": "4587b0117be9318d95367e1130189f30bece75880bf863d649c9b895edb08798",
+      "verified": true
+    },
+    "budget_2023_adopted": {
+      "raw_path": "docs/Budgets/153_2023_Adopted_Town_Budget.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/153/2023-Adopted-Town-Budget-PDF",
+      "size_bytes": 8929956,
+      "sha256": "be6aaa6f961b885adf70970a297ca74f86ecb3a565139cebb5fa35e9958516c0",
+      "verified": true
+    },
+    "budget_2024_adopted": {
+      "raw_path": "docs/Budgets/1456_2024_Adopted_Budget.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/1456/2024-Adopted-Budget-PDF",
+      "size_bytes": 8592262,
+      "sha256": "76125ea25179fcfa3c92595e9c4a4f3e07413323e0ed6a4b23b4719c8d0f089a",
+      "verified": true
+    },
+    "budget_2025_adopted": {
+      "raw_path": "docs/Budgets/3120_2025_Adopted_Budget.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/3120/2025-Adopted-Budget-PDF",
+      "size_bytes": 2701038,
+      "sha256": "c4228b52f7a704429176a71a4bd413244fc37f08222fdbbbc7c6edae80cb38ef",
+      "verified": true
+    },
+    "budget_2026_adopted": {
+      "raw_path": "docs/Budgets/4478_2026_Adopted_Budget.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/4478/2026-Adopted-Budget-PDF",
+      "size_bytes": 2710917,
+      "sha256": "26ddb9e1e268d90a3c7e81a8bbcbdf54a3582ef165f80df2135fbeb1b7b85ec1",
+      "verified": true
+    },
+    "budget_2027_tentative": {
+      "raw_path": "docs/Budgets/5403_2027_TENTATIVE_BUDGET.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/5403/2027-TENTATIVE-BUDGET",
+      "size_bytes": 3931701,
+      "sha256": "e6c6f15f7b090c8b6f2033e9e0c9b84a97495b72c86a28ac95b880faa984f579",
+      "verified": true
+    },
+    "ppt_2027": {
+      "raw_path": "docs/Budgets/5445_2027_BUDGET_POWER_POINT_002.pptx",
+      "url": "https://bedfordny.gov/DocumentCenter/View/5445/2027-BUDGET-POWER-POINT-002",
+      "size_bytes": 22703200,
+      "sha256": "f5a203f6a183579d07e3e798bbfe6e9cdc6ac8332db96e0202183b5b9e193891",
+      "verified": true
+    },
+    "sp_2023": {
+      "raw_path": "docs/SP_Rating/1149_Standard_and_Poors_Triple_AAA_Rating_Bedford_2023.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/1149/Standard-and-Poors-Triple-AAA-Rating---Bedford-2023-PDF",
+      "size_bytes": 322237,
+      "sha256": "2b9eb9a5ad9dc4fdc90c8cf31f5b97ed5c627e403215227ef93eb2c0942b50ef",
+      "verified": true
+    },
+    "proj_summary": {
+      "raw_path": "docs/Financial_Projections/158_Major_Fund_Summary_2024_to_2028.pdf",
+      "url": "https://bedfordny.gov/DocumentCenter/View/158/Major-Fund-Summary-2024-to-2028-PDF",
+      "size_bytes": 7957,
+      "sha256": "45d760c792756c88ee5734ebe9ebe24034c4c2d326717dad78fb4e172f4eea66",
+      "verified": true
+    },
+    "sust_2025": {
+      "raw_path": "docs/Sustainability_Reports_and_Plans/4477_2025_Annual_Report_Sustainability_and_Climate_Action.pptx",
+      "url": "https://bedfordny.gov/DocumentCenter/View/4477/2025-Annual-Report---Sustainability-and-Climate-Action",
+      "size_bytes": 11610416,
+      "sha256": "4c52dc75af881ffdbb32e01360fb90de88a012e25c66fef74b53141c0f4db940",
+      "verified": true
+    }
+  },
+  "file_failures": [],
+  "quote_failures": [],
+  "value_failures": [],
+  "visual_confirmation_queue": [
+    {
+      "claim_id": "PPT27_SLIDE9_NYSHIP_TABLE",
+      "doc_id": "ppt_2027",
+      "slide": 9,
+      "slide_media": "ppt/media/image20.emf",
+      "media_sha256": "40fb5fce9b7070e12f66be818e92eeac82d7f06e8d109b9e37f9c50bdc0cdae7",
+      "claimed_value": 43965,
+      "description": "2026 NYSHIP Family $43,965 / Single $19,338 from embedded slide 9 image"
+    },
+    {
+      "claim_id": "PPT27_SLIDE12_BH_TAXBILL",
+      "doc_id": "ppt_2027",
+      "slide": 12,
+      "slide_media": "ppt/media/image26.emf",
+      "media_sha256": "d453a470fbcfcf5f68f2937bf5d2e02083ae1b7110556d60dd22b826b56dd5b9",
+      "claimed_value": 3892.84,
+      "description": "Median Bedford Hills ($72,165 AV) 2027 Town Tax $3,892.84 & School/County/Fire/Library rates from embedded slide 12 table image"
+    },
+    {
+      "claim_id": "PPT27_SLIDE15_GF_SPLIT",
+      "doc_id": "ppt_2027",
+      "slide": 15,
+      "slide_media": "ppt/media/image30.emf",
+      "media_sha256": "2da4c1b5e7531dbdefb4d1e4f3a4c15f68793088ebde88d8441b456f9b38d1f8",
+      "claimed_value": 12566921,
+      "description": "2027 General Fund Personal Services $12,566,921 / Benefits $10,422,666 from slide 15 image"
+    },
+    {
+      "claim_id": "PPT27_SLIDE17_HW_SPLIT",
+      "doc_id": "ppt_2027",
+      "slide": 17,
+      "slide_media": "ppt/media/image33.emf",
+      "media_sha256": "bceca1390abec4798e82afd610268856c94b6421408902b49b2d2b64b585d5f9",
+      "claimed_value": 3001917,
+      "description": "2027 Highway Fund Personal Services $3,001,917 / Matls/Supplies/Utilities $3,344,444 from slide 17 image"
+    },
+    {
+      "claim_id": "BUD20_SCAN_TAXCAP",
+      "doc_id": "budget_2020_adopted",
+      "page": 4,
+      "pdf_sha256": "fe6cf17b723bbbb3c5d32fc9b407962cdaa71915937213456046f7d626b4cd4f",
+      "claimed_value": 25984733,
+      "description": "2020 Adopted All-Funds Approp $40,943,398 | Levy $25,984,733 | Cap $25,986,311 | Headroom $1,578 (high-res verified p.3-4)"
+    },
+    {
+      "claim_id": "BUD21_SCAN_TAXCAP",
+      "doc_id": "budget_2021_adopted",
+      "page": 7,
+      "pdf_sha256": "f9fcb74e76bafbdaba5013bb06d35230512e3d51b12ac8421f5bd3562b6d6b09",
+      "claimed_value": 26851623,
+      "description": "2021 Adopted All-Funds Approp $40,734,451 | Levy $26,851,623 | Cap $26,871,029 | Headroom $19,407 (high-res verified p.6-7)"
+    },
+    {
+      "claim_id": "BUD22_SCAN_TAXCAP",
+      "doc_id": "budget_2022_adopted",
+      "page": 4,
+      "pdf_sha256": "4587b0117be9318d95367e1130189f30bece75880bf863d649c9b895edb08798",
+      "claimed_value": 27504235,
+      "description": "2022 Adopted All-Funds Approp $42,277,260 | Levy $27,504,235 | Cap $27,704,543 | Headroom $200,308 (high-res verified p.3-4)"
+    },
+    {
+      "claim_id": "BUD23_SCAN_TAXCAP",
+      "doc_id": "budget_2023_adopted",
+      "page": 4,
+      "pdf_sha256": "be6aaa6f961b885adf70970a297ca74f86ecb3a565139cebb5fa35e9958516c0",
+      "claimed_value": 28285078,
+      "description": "2023 Adopted All-Funds Approp $44,175,478 | Levy $28,285,078 | Cap $28,302,022 | Headroom $16,944 (high-res verified p.4)"
+    },
+    {
+      "claim_id": "BUD24_SCAN_TAXCAP",
+      "doc_id": "budget_2024_adopted",
+      "page": 4,
+      "pdf_sha256": "76125ea25179fcfa3c92595e9c4a4f3e07413323e0ed6a4b23b4719c8d0f089a",
+      "claimed_value": 29375569,
+      "description": "2024 Adopted All-Funds Approp $46,307,005 | Levy $29,375,569 | Cap $29,418,811 | Headroom $43,242 (high-res verified p.4)"
+    }
+  ]
+}

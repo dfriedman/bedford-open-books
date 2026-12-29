@@ -1,0 +1,17 @@
+{
+  "stage": "Stage 3 \u2014 Cross-Artifact Site, Prose-Number & Excel Verification",
+  "timestamp_utc": "2026-12-29T14:17:53.324779+00:00",
+  "passed": true,
+  "summary": {
+    "data_js_parity_failures": 0,
+    "html_money_tokens_checked": 116,
+    "html_pct_tokens_checked": 78,
+    "html_prose_number_failures": 0,
+    "hygiene_failures": 0,
+    "xlsx_failures": 0
+  },
+  "parity_failures": [],
+  "prose_num_failures": [],
+  "hygiene_failures": [],
+  "xlsx_failures": []
+}

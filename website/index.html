@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bedford Open Books — Resident Guide to Town of Bedford, NY Finances</title>
+  <meta name="description" content="An independent, non-partisan resident guide to Town of Bedford, NY municipal finances, property taxes, fund balances, debt, and long-term budget trends (FY2018–FY2027)." />
+  <link rel="canonical" href="https://dfriedman.github.io/bedford-open-books/" />
+  <meta property="og:site_name" content="Bedford Open Books" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bedford Open Books — Resident Guide to Town of Bedford, NY Finances" />
+  <meta property="og:description" content="An independent, non-partisan resident guide to Town of Bedford, NY municipal finances, property taxes, fund balances, debt, and long-term budget trends (FY2018–FY2027)." />
+  <meta property="og:url" content="https://dfriedman.github.io/bedford-open-books/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@friedmandave" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Bedford Open Books — Town of Bedford, NY Municipal Finance Dataset",
+    "description": "Structured JSON datasets, SHA-256 primary document registry, and deterministic verification reports compiled from Town of Bedford, NY FY2021–FY2025 audited financial statements and FY2018–FY2027 budgets.",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Person",
+      "name": "Dave Friedman",
+      "url": "https://x.com/friedmandave"
+    },
+    "distribution": [
+      { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "data/bedford_data.json" },
+      { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "data/02_analysis_packet.json" },
+      { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "data/bedford_evidence.json" },
+      { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "data/update_check.json" },
+      { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "data/manifest.json" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Top Civic Disclaimer -->
+  <div class="top-bar">
+    <strong>Unofficial Resident Resource &mdash; Not Affiliated with the Town of Bedford.</strong>
+    Compiled from official public filings (FY2021–FY2025 Audited Statements, 2020–2026 Adopted Budgets, Nov. 17, 2026 Preliminary 2027 Budget Hearing—Board adopted Dec. 1, 2026; final adopted PDF pending on Town portal). Snapshot as of Dec. 2026.
+    <a href="https://bedfordny.gov/169/Fiscal-and-Governance-Transparency" target="_blank" rel="noopener">Official Town Portal &rarr;</a>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark" aria-hidden="true">B</div>
+        <div>
+          <div class="brand-title">Bedford Open Books</div>
+          <div class="brand-sub">Town of Bedford, NY &middot; By Dave Friedman</div>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#tax-calculator">Tax Estimator</a>
+        <a href="#budget-taxcap">Budget &amp; Cap</a>
+        <a href="#revenues-spending">Spending</a>
+        <a href="#reserves-debt">Reserves &amp; Debt</a>
+        <a href="#long-term">Cost Pressures</a>
+        <a href="#districts">Districts</a>
+        <a href="#faq">FAQ</a>
+        <a href="#methodology">Methodology &amp; Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="section-kicker">Data Snapshot: Dec. 2026 &middot; FY2025 Audited &amp; Nov. 17, 2026 Preliminary 2027 Budget (Adopted Dec. 1; Final PDF Pending)</div>
+          <h1>How Town of Bedford’s Finances Work</h1>
+          <p class="hero-lead">
+            A clear, numbers-first guide for residents of Bedford Hills, Bedford Village, and Katonah. Explore where your property tax dollars go, how Bedford maintains its S&amp;P <strong>AAA</strong> rating, and the long-term cost trends shaping Town budgets.
+          </p>
+          <div class="hero-actions">
+            <a href="#tax-calculator" class="btn btn-primary">Estimate Your 2027 Tax Bill</a>
+            <a href="#budget-taxcap" class="btn btn-secondary">Explore 10-Year Budget Trends</a>
+          </div>
+        </div>
+
+        <aside class="hero-summary-card" aria-label="Key Fiscal Highlights">
+          <h3>Bedford at a Glance</h3>
+          <ul class="takeaway-list">
+            <li>
+              <span class="takeaway-dot dot-green"></span>
+              <span><strong>Strong Unassigned Fund Balance:</strong> General Fund unassigned fund balance reached <strong>$15.54M</strong> (<strong>52.7%</strong> of total GF expenditures &amp; transfers) with <strong>$34.80M</strong> in non-capital cash &amp; investments ($41.72M incl. Capital Projects)—well above the Town’s 15% policy floor.</span>
+            </li>
+            <li>
+              <span class="takeaway-dot dot-blue"></span>
+              <span><strong>Under the Tax Cap (2020–2027):</strong> Per the Town’s Nov. 17, 2026 preliminary budget (adopted Dec. 1; final PDF pending), the 2027 all-funds levy rises <strong>+2.55%</strong> ($576k under cap, including $472k prior-year carryover; $104k ex-carryover) and uses $850k of fund balance.</span>
+            </li>
+            <li>
+              <span class="takeaway-dot dot-gold"></span>
+              <span><strong>Long-Term Pressures to Watch:</strong> NYSHIP health premiums (+53%–56% since 2020), projected NYS police pension rates (37.4% by 2028), an <strong>$80.95M</strong> unfunded OPEB liability (+13.5% since S&amp;P’s 2023 report), and rising delinquent tax liens ($1.52M) will shape future budgets.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- 5-Card KPI Strip -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Credit Rating</div>
+          <div class="kpi-value">AAA</div>
+          <div class="kpi-sub"><span class="badge badge-green">S&amp;P (2023) / Moody’s</span> &middot; Clean audits FY21–25</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2027 Prelim. Budget</div>
+          <div class="kpi-value">$49.23M</div>
+          <div class="kpi-sub">Levy $29.93M (+2.55%) &middot; $576k under cap ($472k carryover)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">GF Unassigned FB</div>
+          <div class="kpi-value">$15.54M</div>
+          <div class="kpi-sub">52.7% of GF outlays &amp; transfers &middot; 201–251 days GF cash</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">GO Bonded Debt</div>
+          <div class="kpi-value">$43.02M</div>
+          <div class="kpi-sub">77.2% paid off in 10 yrs &middot; 1.5% overall net debt (2023 S&amp;P)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unfunded OPEB</div>
+          <div class="kpi-value">$80.95M</div>
+          <div class="kpi-sub"><span class="badge badge-amber">Pay-as-you-go</span> &middot; 147 retirees / 116 actives (FY25 GASB 75)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Interactive Tax Bill Estimator -->
+  <section id="tax-calculator" class="section">
+    <div class="container">
+      <div class="section-kicker">Interactive Resident Tool</div>
+      <h2 class="section-title">My Bedford Property Tax Estimator</h2>
+      <p class="section-lead">
+        The Town of Bedford receives roughly one-fifth of a typical homeowner’s total property tax bill; school district, County, fire, and independent library levies account for the rest. Enter the <strong>Taxable Assessed Value</strong> printed on your tax bill (recommended) or an approximate market value to estimate your 2027 Town taxes.
+      </p>
+
+      <div class="calc-layout">
+        <!-- Controls Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Your Property Details</h3>
+              <p class="card-sub">Defaults to the Town’s Bedford Hills Public Hearing example ($72,165 AV; Town median residential AV is $70,095).</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span>Input Mode</span>
+              <span class="form-hint">2026 Assessor RAR: 6.75% (use bill AV for exactness)</span>
+            </div>
+            <div class="pill-group" role="tablist" aria-label="Valuation Input Mode">
+              <button type="button" class="pill-btn active" id="mode-av">Assessed Value (Recommended)</button>
+              <button type="button" class="pill-btn" id="mode-mv">Approx. Market Value</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="val-input">
+              <span id="val-input-label">Taxable Assessed Value ($)</span>
+              <span class="form-hint" id="val-equiv-hint">&approx; $1,070,000 Market Value (at 6.75% RAR)</span>
+            </label>
+            <input type="number" id="val-input" class="text-input num" value="72165" min="10000" max="500000" step="500" />
+            <input type="range" id="val-slider" class="range-slider" value="72165" min="25000" max="250000" step="500" aria-label="Adjust property value" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="hamlet-select">Hamlet / Taxing Area</label>
+            <select id="hamlet-select" class="select-input">
+              <option value="bedford_hills" selected>Bedford Hills (Town-Wide + BH Park + Town Est. Non-Town)</option>
+              <option value="bedford_village">Bedford Village (Exact Town-Wide &amp; Water Rates Only)</option>
+              <option value="katonah">Katonah (Exact Town-Wide &amp; Water Rates Only)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label"><span>District Services</span></div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-water" checked />
+              <span>Connected to Consolidated Water District</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-park" checked />
+              <span>Include Bedford Hills Memorial Park (when Bedford Hills selected)</span>
+            </label>
+          </div>
+
+          <div class="callout callout-green" id="calc-note">
+            <strong>Rate Sources &amp; Scope:</strong> Town-Wide 2026 rates are from the 2026 Adopted Budget book; 2027 Town rates and Bedford Hills non-Town estimates (School, County, Fire, Library) are from the Town’s Nov. 17, 2026 Public Hearing Slide 12 (which prints a $3,788 → $3,893 / +$105.27 Town change using slightly rounded 2026 billed rates vs. +$110 using budget-book rates). School tax bills vary by parcel (Bedford Central vs. Katonah-Lewisboro UFSD); lighting districts, smaller water districts, and STAR exemptions are excluded.
+          </div>
+        </div>
+
+        <!-- Results Card -->
+        <div class="card">
+          <div class="tax-summary-strip">
+            <div class="mini-stat">
+              <div class="mini-stat-label" id="lbl-town-2027">2027 Prelim. Town Tax</div>
+              <div class="mini-stat-val num" id="out-town-2027">$3,893</div>
+              <div class="mini-stat-note" id="out-town-share">19.3% of Bedford Hills benchmark</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">YoY Town Change</div>
+              <div class="mini-stat-val num" id="out-town-chg">+$110</div>
+              <div class="mini-stat-note" id="out-town-monthly">+$9.20 / month (+2.9%; Slide 12: +$105)</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label" id="lbl-total-2027">Est. Total All-Taxes</div>
+              <div class="mini-stat-val num" id="out-total-2027">$20,178</div>
+              <div class="mini-stat-note" id="out-total-note">Bedford Hills / BCSD Town estimate</div>
+            </div>
+          </div>
+
+          <div id="tax-share-section">
+            <div class="form-label" style="margin-bottom:0.2rem;">
+              <span id="tax-share-title">Illustrative Total Property Tax Split (2027 Prelim. &middot; Bedford Hills / BCSD Town Estimate)</span>
+            </div>
+            <div class="share-bar" id="tax-share-bar" aria-label="Property tax allocation bar"></div>
+            <div class="share-legend" id="tax-share-legend"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Town Tax Line Item</th>
+                  <th class="r">2026 Budget Rate</th>
+                  <th class="r">2027 Prelim.</th>
+                  <th class="r">Annual Chg</th>
+                </tr>
+              </thead>
+              <tbody id="calc-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 10-Year Budget & NYS Tax Cap -->
+  <section id="budget-taxcap" class="section">
+    <div class="container">
+      <div class="section-kicker">Tax Cap Compliance (2020–2027)</div>
+      <h2 class="section-title">10-Year Budget &amp; NY Property Tax Cap History</h2>
+      <p class="section-lead">
+        Under New York State’s Tax Levy Limitation Law, municipalities cannot raise their property tax levy above the statutory cap without a 60% Board override. Per the Town’s budget calculations, Bedford stayed <strong>under the cap every year from 2020 through 2027</strong> (with 2020 margin as narrow as $1,578 and 2027 relying on $471,686 of prior-year carryover).
+      </p>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">All-Funds Tax Levy vs. NY State Tax Cap Limit (2019–2027)</h3>
+            <p class="card-sub">Compare official Town tax levies against a constant-baseline view adding back the former $1.75M Town library appropriation.</p>
+          </div>
+          <div class="pill-group" role="tablist" aria-label="Tax Levy View">
+            <button type="button" class="pill-btn active" id="levy-headline">Official Town Levy vs. Cap</button>
+            <button type="button" class="pill-btn" id="levy-adjusted">Town Levy + Former $1.75M Library Baseline</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="chart-taxcap"></canvas>
+        </div>
+
+        <div class="callout callout-amber">
+          <strong>Understanding the 2026 Library Shift (-3.33% Town Headline vs. +2.48% Pre-Library Town Levy):</strong>
+          In FY2026, Bedford removed its former <strong>$1,754,772</strong> General Fund appropriation for its three hamlet libraries (~$209 on a $72,165 AV home) as the libraries moved to separate voter-approved levies (totaling ~$2.63M / ~$313 on the Bedford Hills example bill, or ~5.4% combined growth). Removing libraries expanded Bedford’s 2026 Town cap headroom from <strong>$555,465</strong> (pre-library) to <strong>$2,310,237</strong>, generating <strong>$471,686</strong> in 2027 tax-cap carryover (leaving $104,076 of 2027 headroom without carryover). In the constant-baseline toggle above, the ex-library 2026–2027 statutory cap line is hidden so the two bases are not mixed.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="r">Town-Wide Budget</th>
+                <th class="r">All-Funds Budget</th>
+                <th class="r">All-Funds Levy</th>
+                <th class="r">NYS Cap Limit</th>
+                <th class="r">Under Cap By</th>
+                <th class="r">Town-Wide Rate / $1k</th>
+              </tr>
+            </thead>
+            <tbody id="budget-table-body"></tbody>
+          </table>
+        </div>
+        <p style="font-size:0.78rem; color:var(--ink-muted); margin-top:0.75rem;">
+          *2020–2026 figures are from each year’s Adopted Budget Tax Cap Analysis page (2021 Town table prints $19,407 headroom vs. $19,406 rounded difference due to unrounded Excel cents; 2026 headroom is $555,465 before library removal and $2,310,237 after). 2027 figures are from the Nov. 17, 2026 Preliminary Budget (Board adopted Dec. 1, 2026; final adopted PDF pending—note the Town’s Tentative PDF pp. 3–4 carries a copy-paste “Adopted” header and an $18 transposition on p. 3 Katonah Park).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Revenues & Spending -->
+  <section id="revenues-spending" class="section">
+    <div class="container">
+      <div class="section-kicker">Where the Money Comes From &amp; Where It Goes</div>
+      <h2 class="section-title">Revenues &amp; Town Operating Cost Structure</h2>
+      <p class="section-lead">
+        Real property taxes provided 56.0% of total FY2025 General Fund revenue (58.3% excluding a one-time $1.18M federal ARPA pass-through to Capital Projects); the remainder came from non-property taxes (county sales tax and franchise fees), departmental fees, mortgage recording taxes, and interest earnings.
+      </p>
+
+      <div class="grid-2">
+        <!-- Spending Mix Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">2027 Preliminary Budget Cost Breakdown</h3>
+              <p class="card-sub" id="spend-sub">General Fund ($28.91M) &mdash; 79.5% personal services &amp; employee benefits.</p>
+            </div>
+            <div class="pill-group" role="tablist" aria-label="Fund Spending Toggle">
+              <button type="button" class="pill-btn active" id="spend-gf">General Fund</button>
+              <button type="button" class="pill-btn" id="spend-hw">Highway Fund</button>
+            </div>
+          </div>
+          <div class="chart-wrap-sm">
+            <canvas id="chart-spending"></canvas>
+          </div>
+          <div class="callout" style="margin-top:1rem;">
+            <strong>By Service Area (FY2025 Audited Gov-Wide Activities, $42.06M):</strong> Public Safety (33.4%), Transportation / Roads (20.5%), Culture &amp; Recreation (15.8%), General Government (15.1%), Home &amp; Community Services (10.9%), Debt Interest, Health &amp; Other (4.2%).
+          </div>
+        </div>
+
+        <!-- Revenue Mix Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">FY2025 Audited General Fund Revenues ($30.69M)</h3>
+              <p class="card-sub">Non-property taxes ($5.18M) &amp; departmental fees ($3.20M) supplement property taxes.</p>
+            </div>
+          </div>
+          <div class="chart-wrap-sm">
+            <canvas id="chart-revenues"></canvas>
+          </div>
+          <div class="callout callout-green" style="margin-top:1rem;">
+            <strong>Non-Property-Tax Revenues (Cyclical):</strong> County sales tax grew from $4.49M (2022) to <strong>$4.85M (2025)</strong> (+2.6%/yr; +6.2%/yr from pandemic-year 2020). Mortgage tax recovered to <strong>$1.13M</strong> in 2025 (from $665k in 2024) but remains <strong>40% below</strong> its 2021 $1.87M peak. GF investment income fell <strong>-34.5%</strong> in 2025 ($1.04M &rarr; $681k). The $1.18M ARPA aid passed directly through to Capital Projects.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Fund Balance & Debt -->
+  <section id="reserves-debt" class="section">
+    <div class="container">
+      <div class="section-kicker">Balance Sheet &amp; Credit Profile</div>
+      <h2 class="section-title">Fund Balances, Liquidity &amp; Existing Bond Schedule</h2>
+      <p class="section-lead">
+        S&amp;P Global Ratings’ 2023 <strong>AAA</strong> affirmation leads with Bedford’s very strong local economy and high wealth, backed by strong reserves, liquidity, and management—while scoring debt and long-term liabilities as <strong>“Adequate”</strong> (its weakest category).
+      </p>
+
+      <div class="grid-2">
+        <!-- Reserves Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Governmental Fund Balances (FY2021–FY2025 Audited)</h3>
+              <p class="card-sub">Non-capital fund balances grew +42.6% ($23.33M &rarr; $33.27M); total incl. bond proceeds grew +28.6% ($30.72M &rarr; $39.50M).</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-reserves"></canvas>
+          </div>
+          <div class="callout callout-green">
+            <strong>Well Above 15% Policy Floor:</strong> General Fund unassigned fund balance reached <strong>52.7%</strong> ($15.54M of $29.51M total GF outlays &amp; transfers; 59.2% ex-transfers), and Highway total fund balance reached <strong>87.1%</strong> of actual outlays &amp; transfers ($8.13M; 84.4% of adopted budget). Dec. 31 non-capital cash &amp; investments ($34.80M, of which ~$10.0M is Special Districts, debt service, restricted funds, $1.67M deposits payable, and unearned grants) covers ~272 days of operating outlays (GF cash covers ~201 unrestricted / 251 total days prior to April school warrant settlement). Note: delinquent tax liens rose from $564k (2021) to <strong>$1.52M (2025)</strong>; under the Westchester County Charter, Bedford guarantees 100% of County and School warrants.
+          </div>
+        </div>
+
+        <!-- Debt Schedule Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Existing GO Bond Debt Service Schedule (2026–2051)</h3>
+              <p class="card-sub">$43.02M principal + $8.21M interest on bonds outstanding Dec. 31, 2025 (excludes future borrowing).</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-debt"></canvas>
+          </div>
+          <div class="callout">
+            <strong>Existing Bond Amortization (Excl. Future Issues):</strong> On bonds outstanding at Dec. 31, 2025, scheduled debt service runs <strong>$5.39M</strong> in 2026 (down from $5.50M actual in FY2024) to $4.67M in 2030, stepping down after 2011 bonds ($7.81M) retire in May 2031—with <strong>47.3%</strong> retiring in 5 years and <strong>77.2%</strong> in 10 years. Net GO bonds rose +$1.77M in FY2025 ($5.74M issued vs. $3.97M retired), and the Town typically issues capital bonds about every two years. Separately, a $1.25M short-term Land Purchase BAN ($313k principal paid in FY2025) was paid down $150k and renewed to $1.102M at 3.50% in Jan. 2026 (Note 6). Note 4A also discloses pending tax certiorari challenges funded as settled.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Long-Term Cost Pressures (Health, Pensions, OPEB) -->
+  <section id="long-term" class="section">
+    <div class="container">
+      <div class="section-kicker">Planning for the Next Decade</div>
+      <h2 class="section-title">Long-Term Budget Pressures: Health Care, Pensions &amp; OPEB</h2>
+      <p class="section-lead">
+        Key multi-year cost drivers are set largely outside Town Hall—NYSHIP health insurance premiums (which the Town estimates at ~16% of its budget), State-certified ERS/PFRS pension rates, unfunded retiree medical benefits (OPEB), and collective bargaining renewals (the Town’s three union contracts had terms running through Dec. 31, 2025, so 2027 personnel lines are subject to settlement status).
+      </p>
+
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">NYSHIP Health Insurance Premiums (2020–2026)</h3>
+              <p class="card-sub">Single up +56.2% ($19,338); Family up +53.4% ($43,965). Town slides cite ~16% of budget &amp; 124 active / 114 non-active enrollees.</p>
+            </div>
+          </div>
+          <div class="chart-wrap-sm">
+            <canvas id="chart-nyship"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">NYS Retirement Contribution Rates (2020–2028)</h3>
+              <p class="card-sub">Actual 2020–2026; 2027–2028 projected. Police (PFRS) climbs from 23.5% to 37.4% (proj.); General (ERS) from 14.6% to 17.3% (proj.).</p>
+            </div>
+          </div>
+          <div class="chart-wrap-sm">
+            <canvas id="chart-pensions"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPEB & Long-Term Liabilities Sensitivity Explorer -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Total Debt &amp; Long-Term Obligations Sensitivity (12/31/2025)</h3>
+            <p class="card-sub">Combines $138.30M audited Long-Term Liabilities (Note 3E) plus $1.25M short-term BAN (Note 3D). Unfunded OPEB grew <strong>+13.5%</strong> from $71.3M (cited in S&amp;P’s 2023 report) to $80.95M; S&amp;P’s downside scenario flags growing OPEB liabilities as a rating risk if budgetary flexibility weakens.</p>
+          </div>
+          <div class="pill-group" role="tablist" aria-label="Actuarial Scenario Toggle">
+            <button type="button" class="pill-btn active" data-scen="base">Audited Base</button>
+            <button type="button" class="pill-btn" data-scen="rateDown">Rates -1.0%</button>
+            <button type="button" class="pill-btn" data-scen="hcUp">Medical +1.0%</button>
+            <button type="button" class="pill-btn" data-scen="rateUp">Rates +1.0%</button>
+          </div>
+        </div>
+
+        <div class="stress-grid" id="stress-cards"></div>
+
+        <div class="callout callout-amber" id="stress-note" style="margin-top:1rem;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Special Districts Explorer -->
+  <section id="districts" class="section">
+    <div class="container">
+      <div class="section-kicker">Hamlet &amp; Service-Specific Funds</div>
+      <h2 class="section-title">Special Districts Financial Scorecard (FY2025 Audited)</h2>
+      <p class="section-lead">
+        Bedford administers 14 self-contained Special Districts for water, hamlet memorial parks, street lighting, fire protection, paramedic service, and the Bedford Hills–Katonah business sewer district. Each is funded strictly by the properties or ratepayers it serves.
+      </p>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">All 14 Special Districts &mdash; Audited FY2025 Results &amp; 2027 Prelim. Tax Levy</h3>
+            <p class="card-sub">Combined Special Districts fund balance stood at $5.25M at year-end 2025 (down -$252k YoY). Status rules based on <strong>Assigned (Available) Fund Balance</strong> % of total outlays (exp + debt transfers): Strong &ge;25% &middot; Modest 5%–25% &middot; Tight &lt;5% or &gt;50% 1-yr drawdown &middot; Deficit &lt;0%.</p>
+          </div>
+          <div class="pill-group" id="district-filters" role="tablist" aria-label="Filter Special Districts">
+            <button type="button" class="pill-btn active" data-cat="All">All (14)</button>
+            <button type="button" class="pill-btn" data-cat="Water">Water</button>
+            <button type="button" class="pill-btn" data-cat="Parks">Parks</button>
+            <button type="button" class="pill-btn" data-cat="Sewer">Sewer</button>
+            <button type="button" class="pill-btn" data-cat="Lighting">Lighting</button>
+            <button type="button" class="pill-btn" data-cat="Emergency">Fire &amp; EMS</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Special District</th>
+                <th>Category</th>
+                <th class="r">FY25 Rev.</th>
+                <th class="r">FY25 Net Chg</th>
+                <th class="r">Total FB</th>
+                <th class="r">Assigned (Avail.)</th>
+                <th class="r">2027 Prelim. Levy</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="districts-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: FAQ -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-kicker">Plain-English Civic Glossary</div>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-lead">
+        Municipal accounting uses specialized terms that can easily be misread. Here are straightforward answers grounded directly in Bedford’s audited filings.
+      </p>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why is the Town’s “Unrestricted Net Position” negative (-$56.39M) if Bedford has $41.72M in cash &amp; investments and an AAA rating?</summary>
+          <p>
+            Under GAAP, municipalities publish <strong>two sets of financial statements, reconciled to each other</strong>: <strong>Governmental Fund statements</strong> (measuring near-term spendable resources—where Bedford holds $39.50M in total fund balance and $15.54M in General Fund unassigned fund balance) and <strong>Government-Wide accrual statements</strong> (which add capital assets and multi-decade actuarial obligations). Recording Bedford’s $80.95M unfunded retiree healthcare (OPEB) liability on the accrual statement produces a negative unrestricted net position even though Total Net Position is positive (+$35.68M, reflecting $88.57M of net investment in capital assets—which are not spendable) and fund-level liquidity is high.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why did the Town tax levy drop -3.33% in 2026? Did taxes go down?</summary>
+          <p>
+            Not in total. In 2026, Bedford’s former <strong>$1,754,772</strong> General Fund appropriation for its three hamlet libraries (Bedford Free Library, Bedford Hills Free Library, and Katonah Village Library) was removed from the Town budget as libraries transitioned to independent voter-approved levies (totaling ~$2.63M across the Town). Before removing the former library appropriation, Bedford’s 2026 Town levy rose <strong>+2.48%</strong>, well within the NY State Tax Cap.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the NY State “2% Property Tax Cap” and why can Bedford’s allowable cap be 3.5%–4.5%?</summary>
+          <p>
+            Despite its shorthand name, NY’s Tax Levy Limitation Law is not a flat 2% cap. It begins with the lesser of 2% or CPI inflation, multiplies by a <strong>tax-base growth factor</strong> (from new construction/assessments), adjusts for PILOTs, allows specific pension/tort exclusions, and lets municipalities carry forward unused margin up to <strong>1.5% of the prior year’s tax levy limit</strong> (which contributed $471,686 of Bedford’s $575,762 cap headroom in 2027). Per the Town’s budget schedules, Bedford stayed under its statutory cap in every year from 2020 through 2027.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why isn’t Bedford’s $80.95M OPEB retiree healthcare liability pre-funded in a dedicated trust?</summary>
+          <p>
+            New York State’s statutory framework currently restricts local governments from establishing irrevocable GASB 75 OPEB trust funds—a sector-wide governance limitation specifically noted by S&amp;P Global Ratings in its 2023 Bedford report. Accordingly, Bedford funds retiree health benefits annually on a pay-as-you-go basis ($2.97M in FY2025). Separately, Bedford’s adopted Fund Balance Policy maintains General and Highway reserves to protect against reducing service levels, raising taxes and fees, or borrowing for cash-flow needs.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How have external grants supported Bedford’s capital and sustainability projects?</summary>
+          <p>
+            In FY2024–FY2025, Bedford recognized <strong>$15.7M in Government-Wide capital grants and contributions</strong> (including $10.99M in FY2024 restricted State aid for sewer infrastructure) plus <strong>$592,500 in cumulative NYSERDA Clean Energy Communities grants since 2021</strong>—including $457,500 allocated to Town House energy efficiency retrofits projected to cut building energy costs by up to 30%—offsetting capital costs that would otherwise fall on local taxpayers or district ratepayers.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8: Transparency, Verification Harness & Open Data -->
+  <section id="methodology" class="section section-alt">
+    <div class="container">
+      <div class="section-kicker">Radical Provenance &amp; Open Data</div>
+      <h2 class="section-title">How This Site Is Built, Verified &amp; Audited</h2>
+      <p class="section-lead">
+        Every figure on Bedford Open Books traces to an archived Town of Bedford PDF or slide deck, runs through a deterministic 4-stage Python verification harness and an independent blind cross-model audit, and is published below as open JSON, CSV, and auditable source code so any resident or analyst can check our work directly.
+      </p>
+
+      <!-- Live 4-Stage Verification Scorecard -->
+      <div class="verify-strip" id="verify-strip" aria-label="4-Stage Mechanical Verification Status">
+        <div class="verify-card">
+          <div class="verify-stage">Stage 1 &middot; Quote &amp; Hash Lock</div>
+          <div class="verify-metric">17 Docs &middot; 77 Claims</div>
+          <div class="verify-detail">SHA-256 checksums on 17 primary Town files; 68 verbatim text locks + 9 visual PDF/slide checks (0 fails).</div>
+        </div>
+        <div class="verify-card">
+          <div class="verify-stage">Stage 2 &middot; Accounting Engine</div>
+          <div class="verify-metric">116 Invariants Passed</div>
+          <div class="verify-detail">Pure-code GAAP roll-forwards, NYS Tax Cap math, GO bond schedule &amp; 14-district sums (0 fails).</div>
+        </div>
+        <div class="verify-card">
+          <div class="verify-stage">Stage 3 &middot; Site &amp; Prose Gate</div>
+          <div class="verify-metric">100% Numbers Checked</div>
+          <div class="verify-detail">Every $ &amp; % in visible HTML verified against Stage 1–2 packets, plus JS syntax, hygiene &amp; Excel parity.</div>
+        </div>
+        <div class="verify-card">
+          <div class="verify-stage">Stage 4 &middot; Blind Cross-Model Audit</div>
+          <div class="verify-metric">44 / 44 Blind Matches</div>
+          <div class="verify-detail">Independent Claude extraction from raw filings (0 conflicts) + full-source red-team review resolved.</div>
+        </div>
+      </div>
+
+      <!-- Row 1: Pipeline + Human vs Automated -->
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card">
+          <h3 class="card-title">1. Sourcing &amp; 4-Stage Verification Pipeline</h3>
+          <ol class="pipeline-ol">
+            <li><strong>Primary Source Capture:</strong> All 37 documents from <a href="https://bedfordny.gov/169/Fiscal-and-Governance-Transparency" target="_blank" rel="noopener">bedfordny.gov</a> are archived locally; the 17 load-bearing audited statements, adopted/preliminary budgets, S&amp;P report, sustainability report, and 2027 slide deck are SHA-256 hashed in <code class="code-inline">bedford_evidence.json</code>.</li>
+            <li><strong>Stage 1 — Quote &amp; Value Lock (<code class="code-inline">stage1_audit_quotes.py</code>):</strong> Verifies file SHA-256 hashes, checks every structured claim verbatim against extracted primary text, and queues scanned PDFs and slide-image tables for visual confirmation.</li>
+            <li><strong>Stage 2 — Pure-Code Accounting Engine (<code class="code-inline">stage2_compute_packet.py</code>):</strong> Computes every ratio, CAGR, days-cash metric, debt schedule, stress test, and special-district total in Python—enforcing 116 accounting invariants into <code class="code-inline">02_analysis_packet.json</code>.</li>
+            <li><strong>Stage 3 — Cross-Artifact &amp; Prose-Number Gate (<code class="code-inline">stage3_verify_site_and_prose.py</code>):</strong> Verifies exact numeric parity between <code class="code-inline">data.js</code> and Stage 2, validates <code class="code-inline">app.js</code> syntax, proves 100% of visible HTML dollar/percentage tokens trace to verified packets, and lints for neutral civic tone and required disclaimers.</li>
+            <li><strong>Stage 3.5 &amp; Stage 4 — Fresh-Context &amp; Blind Cross-Model Audit:</strong> An isolated same-model check runs first; then an independent model family (Claude) extracts 44 fields blind from raw primary texts (<code class="code-inline">diff_extractions.py</code>) before auditing the site and code end-to-end.</li>
+            <li><strong>Monthly Filing Monitor (<code class="code-inline">check_bedford_updates.py</code>):</strong> Pings <code class="code-inline">bedfordny.gov</code> on the 1st of each month (via GitHub Actions or local CLI) against the 37-document baseline and publishes <a href="data/update_check.json" target="_blank" rel="noopener"><code class="code-inline">data/update_check.json</code></a>. Detection is automated; incorporation is human-gated so new filings (e.g., the final 2027 Adopted Budget PDF or FY2026 Audited Statements) pass Stages 1–4 before publishing.</li>
+          </ol>
+
+          <div class="callout callout-green" id="portal-monitor-status" style="margin-top:0.9rem;">
+            <strong>Monthly Portal Monitor:</strong> Tracking 37 baseline filings on <code class="code-inline">bedfordny.gov</code> (monthly check on the 1st; automated alert, human-gated updates).
+          </div>
+
+          <details class="faq-item" style="margin-top:1rem;">
+            <summary>Audit Log: What Stages 3.5 &amp; 4 Actually Caught &amp; Fixed</summary>
+            <p>
+              <strong>2020–2024 Scanned Tax Cap PDFs:</strong> Stage 4 caught legacy misreads in scanned 2020–2024 PDFs (which were not yet SHA-256 locked). All five scanned budgets were re-verified at high resolution (e.g., 2020 headroom corrected to <strong>$1,578</strong>) and locked in Stage 1.<br /><br />
+              <strong>2026 Assessor RAR (6.75%) &amp; Dec. 1 Adoption:</strong> Replaced the stale 2023 implied market-value ratio with the Assessor’s 2026 RAR (<strong>6.75%</strong>), and updated 2027 budget status to note Board adoption on Dec. 1, 2026 pending the final posted PDF.<br /><br />
+              <strong>Scope &amp; Accounting Guards:</strong> Hid the unadjusted 2026–2027 statutory cap line on the constant-$1.75M-library chart; suppressed Bedford Hills non-Town rates when Bedford Village or Katonah is selected; split GASB 68 ERS/PFRS pension liabilities; flagged Bedford Hills Park’s <strong>80%</strong> restricted fund balance ($247,616 restricted vs. $45,857 assigned) and BHK Business Sewer’s <strong>-$179k</strong> net drop; and aligned the GF reserve headline to <strong>52.7%</strong> of total expenditures &amp; transfers.
+            </p>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">2. What Is Human vs. Automated</h3>
+          <p class="card-sub" style="margin-bottom:0.85rem;">Clear separation between primary Town filings, deterministic math, AI-assisted drafting, and independent auditing.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Source / Generator</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary Financial Filings</strong></td>
+                  <td>Town of Bedford audited financial statements (FY2021–FY2025), Adopted/Preliminary budgets, S&amp;P report &amp; Town Assessor RAR.</td>
+                </tr>
+                <tr>
+                  <td><strong>Accounting Math &amp; Ratios</strong></td>
+                  <td>Deterministic Python (<code class="code-inline">stage2_compute_packet.py</code> &amp; <code class="code-inline">run_bedford_analysis.py</code>) &mdash; zero LLM arithmetic.</td>
+                </tr>
+                <tr>
+                  <td><strong>Quote, Parity &amp; Prose Lints</strong></td>
+                  <td>Deterministic Python + Node.js gates (<code class="code-inline">stage1</code>–<code class="code-inline">stage3</code>) exiting non-zero on any mismatch.</td>
+                </tr>
+                <tr>
+                  <td><strong>Blind Cross-Model Audit</strong></td>
+                  <td>Independent model family (Claude) running blind 44-field extraction &amp; full-source red-team review.</td>
+                </tr>
+                <tr>
+                  <td><strong>Site UI &amp; Tax Estimator</strong></td>
+                  <td>AI-assisted static HTML/CSS/JS; runs 100% client-side with zero tracking cookies or backend server.</td>
+                </tr>
+                <tr>
+                  <td><strong>Scope, Tone &amp; Sign-Off</strong></td>
+                  <td><strong>Dave Friedman</strong> (independent resident project; not affiliated with the Town of Bedford).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout" style="margin-top:0.95rem;">
+            <strong>Created &amp; Maintained by Dave Friedman:</strong> Spot a correction, question, or newly posted Town filing? Email <a href="mailto:dave@davefriedman.co?subject=Bedford%20Open%20Books%20Feedback">dave@davefriedman.co</a> or connect on X at <a href="https://x.com/friedmandave" target="_blank" rel="noopener">@friedmandave</a>.
+          </div>
+          <div class="endpoint-pills" style="margin-top:0.9rem; margin-bottom:0;">
+            <a class="endpoint-pill" href="docs/VERIFICATION_HARNESS.md" target="_blank" rel="noopener">Verification Harness Explainer (.md) &rarr;</a>
+            <a class="endpoint-pill" href="data/manifest.json" target="_blank" rel="noopener">Master Manifest (manifest.json) &rarr;</a>
+            <a class="endpoint-pill" href="https://github.com/dfriedman/bedford-open-books" target="_blank" rel="noopener">GitHub Repository &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Open Data JSON/CSV + Python Scripts & Quickstart -->
+      <div class="grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+          <h3 class="card-title">3. Open Data Endpoints (JSON) &amp; CSV Downloads</h3>
+          <p class="card-sub">Static JSON endpoints with zero authentication or rate limits, synced automatically by <code class="code-inline">run_harness.py</code>.</p>
+
+          <div class="endpoint-pills">
+            <a class="endpoint-pill" href="data/bedford_data.json" target="_blank" rel="noopener">bedford_data.json</a>
+            <a class="endpoint-pill" href="data/02_analysis_packet.json" target="_blank" rel="noopener">02_analysis_packet.json</a>
+            <a class="endpoint-pill" href="data/bedford_evidence.json" target="_blank" rel="noopener">bedford_evidence.json</a>
+            <a class="endpoint-pill" href="data/01_quote_audit_report.json" target="_blank" rel="noopener">01_quote_audit_report.json</a>
+            <a class="endpoint-pill" href="data/03_site_verification_report.json" target="_blank" rel="noopener">03_site_verification_report.json</a>
+            <a class="endpoint-pill" href="data/04_diff_report.json" target="_blank" rel="noopener">04_diff_report.json</a>
+            <a class="endpoint-pill" href="data/update_check.json" target="_blank" rel="noopener">update_check.json</a>
+            <a class="endpoint-pill" href="data/manifest.json" target="_blank" rel="noopener">manifest.json</a>
+          </div>
+
+          <div class="form-label" style="margin-bottom:0.35rem;"><span>One-Click Analyst CSV Downloads (Excel-ready)</span></div>
+          <div class="endpoint-pills" style="margin-top:0.25rem;">
+            <button type="button" class="endpoint-pill endpoint-pill-csv" id="csv-budgets">10-Yr Budgets &amp; Tax Cap CSV</button>
+            <button type="button" class="endpoint-pill endpoint-pill-csv" id="csv-audited">5-Yr Audited Financials CSV</button>
+            <button type="button" class="endpoint-pill endpoint-pill-csv" id="csv-districts">14 Special Districts CSV</button>
+            <button type="button" class="endpoint-pill endpoint-pill-csv" id="csv-debt">Bond Debt Schedule CSV</button>
+          </div>
+
+          <ul class="schema-list">
+            <li><code class="code-inline">data/bedford_data.json</code> — Exact dataset driving all charts, tables, and the tax estimator.</li>
+            <li><code class="code-inline">data/02_analysis_packet.json</code> — Deterministic GAAP, Tax Cap, OPEB stress &amp; 14-district computations (116 invariants).</li>
+            <li><code class="code-inline">data/bedford_evidence.json</code> — Registry of 17 SHA-256 locked primary documents and 77 verbatim/visual claims.</li>
+            <li><code class="code-inline">data/01_quote_audit_report.json</code> &amp; <code class="code-inline">03_site_verification_report.json</code> — Machine-generated Stage 1 &amp; Stage 3 pass/fail reports.</li>
+            <li><code class="code-inline">data/04_diff_report.json</code> — Stage 4 blind cross-model diff comparing 44 primary vs. secondary extracted fields.</li>
+            <li><code class="code-inline">data/update_check.json</code> — Monthly portal monitor status comparing live <code class="code-inline">bedfordny.gov</code> filings against the 37-document baseline.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">4. Auditable Python Scripts &amp; Quickstart</h3>
+          <p class="card-sub">Inspect or download every Python script that reconciles the numbers, verifies quotes, and builds the Excel model.</p>
+
+          <div class="endpoint-pills">
+            <a class="endpoint-pill" href="scripts/run_harness.py" target="_blank" rel="noopener">run_harness.py</a>
+            <a class="endpoint-pill" href="scripts/stage1_audit_quotes.py" target="_blank" rel="noopener">stage1_audit_quotes.py</a>
+            <a class="endpoint-pill" href="scripts/stage2_compute_packet.py" target="_blank" rel="noopener">stage2_compute_packet.py</a>
+            <a class="endpoint-pill" href="scripts/stage3_verify_site_and_prose.py" target="_blank" rel="noopener">stage3_verify_site_and_prose.py</a>
+            <a class="endpoint-pill" href="scripts/stage4_build_redteam_bundle.py" target="_blank" rel="noopener">stage4_build_redteam_bundle.py</a>
+            <a class="endpoint-pill" href="scripts/diff_extractions.py" target="_blank" rel="noopener">diff_extractions.py</a>
+            <a class="endpoint-pill" href="scripts/init_evidence.py" target="_blank" rel="noopener">init_evidence.py</a>
+            <a class="endpoint-pill" href="scripts/run_bedford_analysis.py" target="_blank" rel="noopener">run_bedford_analysis.py</a>
+            <a class="endpoint-pill" href="scripts/sync_public_transparency.py" target="_blank" rel="noopener">sync_public_transparency.py</a>
+            <a class="endpoint-pill" href="scripts/check_bedford_updates.py" target="_blank" rel="noopener">check_bedford_updates.py</a>
+          </div>
+
+          <div class="code-block-head">
+            <span class="form-label" style="margin:0;">Python (<code class="code-inline">pandas</code>) Quickstart</span>
+            <button type="button" class="btn btn-secondary btn-xs" id="copy-py-btn">Copy Python snippet</button>
+          </div>
+          <pre class="code-pre" id="py-quickstart-code" tabindex="0" aria-label="Python pandas quickstart code"><code>import pandas as pd, requests
+
+BASE = "./data"  # or your deployed site URL + "/data"
+data = requests.get(f"{BASE}/bedford_data.json").json()
+pkt  = requests.get(f"{BASE}/02_analysis_packet.json").json()
+
+budgets   = pd.DataFrame(data["budgets"])
+districts = pd.DataFrame(data["specialDistricts"])
+print(budgets[["year", "allLevy", "capLimit", "headroom"]])
+print("Stage 2 invariants passed:", pkt["invariants_passed"])</code></pre>
+        </div>
+      </div>
+
+      <!-- Row 3: Official Source Documents + SHA-256 Fingerprints -->
+      <h3 class="card-title" style="margin-bottom:0.35rem;">5. Official Source Documents &amp; SHA-256 Verification Checksums</h3>
+      <p class="card-sub" style="margin-bottom:1rem;">Each link opens the official document on <code class="code-inline">bedfordny.gov</code>; truncated SHA-256 hashes match the exact files locked in <a href="data/01_quote_audit_report.json" target="_blank" rel="noopener">Stage 1 Quote Audit</a>.</p>
+      <div class="source-grid" id="sources-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div style="max-width:580px;">
+          <strong style="color:#FFFFFF; font-family:var(--font-serif); font-size:1.1rem;">Bedford Open Books</strong>
+          <p style="margin:0.45rem 0 0;">
+            Created by <strong>Dave Friedman</strong> (<a href="https://x.com/friedmandave" target="_blank" rel="noopener">@friedmandave</a> &middot; <a href="mailto:dave@davefriedman.co?subject=Bedford%20Open%20Books">dave@davefriedman.co</a>).
+            <strong>Unofficial &amp; Not Affiliated with the Town of Bedford.</strong> An independent, non-partisan resident civic project compiling Town of Bedford, NY audited statements and budget filings published at
+            <a href="https://bedfordny.gov/169/Fiscal-and-Governance-Transparency" target="_blank" rel="noopener">bedfordny.gov/169/Fiscal-and-Governance-Transparency</a>. Always consult your official tax bill or the Town Receiver of Taxes for parcel-specific amounts. Not legal, tax, or investment advice.
+            &middot; <a href="#methodology">How this is built &amp; Open Data</a>
+            &middot; <a href="docs/VERIFICATION_HARNESS.md" target="_blank" rel="noopener">Verification Harness</a>
+            &middot; <a href="https://github.com/dfriedman/bedford-open-books" target="_blank" rel="noopener">GitHub</a>
+          </p>
+        </div>
+        <div>
+          <strong style="color:#FFFFFF;">Data Snapshot (Dec. 2026)</strong>
+          <p style="margin:0.45rem 0 0;">
+            Audited Statements: FY2021–FY2025<br />
+            Budgets: FY2018–FY2026 Adopted &amp; Nov. 17, 2026 Prelim. 2027 (adopted Dec. 1; final PDF pending)<br />
+            Assessment Ratio: 2026 Assessor RAR (6.75%)<br />
+            Credit Rating: S&amp;P AAA / Stable (Aug. 2023 report)
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "portal_url": "https://bedfordny.gov/169/Fiscal-and-Governance-Transparency",
+  "cadence": "Monthly (1st of each month via GitHub Actions or local CLI)",
+  "last_checked_utc": "2026-12-29T14:13:53.462396+00:00",
+  "last_checked_date": "2026-12-29",
+  "status": "up_to_date",
+  "baseline_document_count": 37,
+  "live_document_count": 37,
+  "new_documents_count": 0,
+  "removed_documents_count": 0,
+  "renamed_documents_count": 0,
+  "new_documents": [],
+  "removed_documents": [],
+  "renamed_documents": [],
+  "incorporation_policy": "Detection is automated; incorporation requires downloading new filings, updating Stage 1-2 scripts, passing all 4 verification gates + blind cross-model review, and human sign-off."
+}

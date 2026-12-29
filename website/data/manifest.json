@@ -1,0 +1,151 @@
+{
+  "project": "Bedford Open Books \u2014 Town of Bedford, NY Resident Financial Guide",
+  "snapshot": "Dec. 2026",
+  "generated_utc": "2026-12-29T14:17:53.978675+00:00",
+  "verification_summary": {
+    "stage1_passed": true,
+    "documents_locked": 17,
+    "text_claims_verified": 68,
+    "visual_claims_queued": 9,
+    "stage2_passed": true,
+    "accounting_invariants_passed": 116,
+    "stage3_passed": true,
+    "html_money_tokens_checked": 116,
+    "html_pct_tokens_checked": 78,
+    "stage4_dual_extraction_matches": 44,
+    "stage4_dual_extraction_discrepancies": 0
+  },
+  "data_endpoints": [
+    {
+      "path": "data/bedford_data.json",
+      "title": "Structured Site Dataset (Budgets, Audited FY21-25, Debt, Special Districts, Tax Rates)",
+      "bytes": 28088,
+      "sha256": "9b748e46c586f938346deccc701c5c5921706085cc3d38b9ff11cc99042d6b1e"
+    },
+    {
+      "path": "data/bedford_evidence.json",
+      "title": "Stage 1 Primary Document Registry & Quote-Locked Claims (17 docs, 77 claims)",
+      "bytes": 27963,
+      "sha256": "78f0a6a19bc03777fae07199c62bebfe40d0b88d981702f1b3937abd66a5690b"
+    },
+    {
+      "path": "data/01_quote_audit_report.json",
+      "title": "Stage 1 Verbatim Quote Audit & SHA-256 Document Checksums",
+      "bytes": 10105,
+      "sha256": "70f1a32baa1857fb98fc625a73d9d2c3d67694ffa4c436b1f9a1afe6bcb3ec8c"
+    },
+    {
+      "path": "data/02_analysis_packet.json",
+      "title": "Stage 2 Deterministic GAAP, Tax Cap, Debt & Special District Computation Packet",
+      "bytes": 19156,
+      "sha256": "a7609c7d5d59c16a6d3673c81f45e237b5df63da1271fd97fa035e4ec4f0c23e"
+    },
+    {
+      "path": "data/03_site_verification_report.json",
+      "title": "Stage 3 Cross-Artifact Site, Prose-Number, Civic Hygiene & Excel Verification Report",
+      "bytes": 491,
+      "sha256": "e409c892bfbbf2a342b586762b32c53c15119e01503a987f13a253b7e4969067"
+    },
+    {
+      "path": "data/04_diff_report.json",
+      "title": "Stage 4 Blind Cross-Model Dual-Extraction Diff Report (44/44 Fields)",
+      "bytes": 77,
+      "sha256": "233d8cdd7a7b3569572baa7c253334ffccf09cc02ee350c51531411973ddd598"
+    },
+    {
+      "path": "data/update_check.json",
+      "title": "Monthly Portal Monitor Status (bedfordny.gov 37-Document Baseline Check)",
+      "bytes": 735,
+      "sha256": "f8af1546a5842daac77bdf5189d710025191b9f76b1ad2f0af5656f698ab6a44"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "scripts/run_bedford_analysis.py",
+      "name": "run_bedford_analysis.py",
+      "title": "Excel Workbook & 45+ Reconciliation Check Engine",
+      "lines": 767,
+      "bytes": 42698,
+      "sha256": "5ae271f81034149ae6f03d7e34201e70fd461c9d7e149c626ab58c67095bdfc0"
+    },
+    {
+      "path": "scripts/init_evidence.py",
+      "name": "init_evidence.py",
+      "title": "Stage 1 Evidence & SHA-256 Claim Registry Builder",
+      "lines": 156,
+      "bytes": 23290,
+      "sha256": "9b36fc079210fb6caff4f8d7215587c7b4aac135eb971e894013ed22065bbe68"
+    },
+    {
+      "path": "scripts/stage1_audit_quotes.py",
+      "name": "stage1_audit_quotes.py",
+      "title": "Stage 1 Primary-Source Quote Lock & Value Auditor",
+      "lines": 253,
+      "bytes": 10392,
+      "sha256": "47390108f3c4c0c5f3919187c48906699b294b8057abc364e66c59525c6425c2"
+    },
+    {
+      "path": "scripts/stage2_compute_packet.py",
+      "name": "stage2_compute_packet.py",
+      "title": "Stage 2 Deterministic Accounting & Tax-Cap Invariant Engine",
+      "lines": 449,
+      "bytes": 29075,
+      "sha256": "ad18c6a49860cd3993a4157b23cb45ece42c73e7342bdddf6f2c1914b10301d1"
+    },
+    {
+      "path": "scripts/stage3_verify_site_and_prose.py",
+      "name": "stage3_verify_site_and_prose.py",
+      "title": "Stage 3 Cross-Artifact Site, Prose-Number & Hygiene Verifier",
+      "lines": 337,
+      "bytes": 16122,
+      "sha256": "c4eeb15ab0279098f114c2029cbf8f8332aadabfd224183614e18dc973c49a48"
+    },
+    {
+      "path": "scripts/stage4_build_redteam_bundle.py",
+      "name": "stage4_build_redteam_bundle.py",
+      "title": "Stage 4 Blind Cross-Model Red-Team Bundle Builder",
+      "lines": 200,
+      "bytes": 10120,
+      "sha256": "c9570a9e5e1656193b18c7d41af37cdbb4e60fe559670ee35966978b31af4350"
+    },
+    {
+      "path": "scripts/diff_extractions.py",
+      "name": "diff_extractions.py",
+      "title": "Stage 4 Automated Primary vs. Secondary Blind Extraction Diff",
+      "lines": 129,
+      "bytes": 6095,
+      "sha256": "251587f4e3443890496ff168e35eab954427d9bc65274e1d2663ac6ce2fc9dfe"
+    },
+    {
+      "path": "scripts/sync_public_transparency.py",
+      "name": "sync_public_transparency.py",
+      "title": "Public Open-Data & Script Transparency Publisher",
+      "lines": 207,
+      "bytes": 9750,
+      "sha256": "4abcca9db3750f342a24c965c117d63d76797d6a9fdf6b8b85fe0472d19435fd"
+    },
+    {
+      "path": "scripts/check_bedford_updates.py",
+      "name": "check_bedford_updates.py",
+      "title": "Monthly bedfordny.gov Fiscal Portal Filing Monitor",
+      "lines": 173,
+      "bytes": 7183,
+      "sha256": "1bf90fd99ef69b00013285947808cda4d71e0455104fb4bd9dbe28b0ed31cdec"
+    },
+    {
+      "path": "scripts/run_harness.py",
+      "name": "run_harness.py",
+      "title": "Master 4-Stage Verification Harness Runner",
+      "lines": 42,
+      "bytes": 1451,
+      "sha256": "dbb239d268384caf02094e39cd83cb1bc28ea2ea984947355a6413c755a4684c"
+    }
+  ],
+  "docs": [
+    {
+      "path": "docs/VERIFICATION_HARNESS.md",
+      "title": "4-Stage Verification Harness & Cross-Model Audit Explainer",
+      "exists": true
+    }
+  ]
+}
